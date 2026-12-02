@@ -131,3 +131,39 @@ Crisp began as a fork of [FreeDisplay](https://github.com/huberdf/FreeDisplay) a
 ## License
 
 [MIT](LICENSE). Portions derived from FreeDisplay remain available under its MIT terms, reproduced in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+
+
+## Mobile Push Notifications
+
+Crisp supports APNs (iOS) + FCM (Android).
+
+### Configure
+```yaml
+repo:
+  push:
+    apns:
+      team-id: ABCDE12345
+      key-id: 67890ABCDE
+      private-key: ${APNS_PRIVATE_KEY_PATH}
+      topic: com.example.Crisp
+    fcm:
+      server-key: ${FCM_SERVER_KEY}
+```
+
+### Send
+```java
+pushService.send(PushMessage.builder()
+    .userIds(List.of("user-42", "user-43"))
+    .title("New message")
+    .body("Alice sent you a message")
+    .data(Map.of("deepLink", "/messages/thread-7"))
+    .build());
+```
+
+### Rate Limits
+| Provider | Daily | Per Request |
+|----------|-------|-------------|
+| APNs | Unlimited | 5000 |
+| FCM | Unlimited | 500 |
+
+Use Firebase Admin SDK for Android — more reliable than raw FCM HTTP.
