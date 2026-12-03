@@ -167,3 +167,31 @@ pushService.send(PushMessage.builder()
 | FCM | Unlimited | 500 |
 
 Use Firebase Admin SDK for Android — more reliable than raw FCM HTTP.
+
+
+## JWT Authentication
+
+Crisp uses short-lived access tokens + rotating refresh tokens.
+
+### Access Token
+```json
+{
+  "sub": "user:42",
+  "iss": "https://Crisp.example.com",
+  "aud": "Crisp-api",
+  "exp": 1705000900,
+  "iat": 1704999900,
+  "scope": "read:items write:items",
+  "tenant": "acme"
+}
+```
+
+| Claim | Description |
+|-------|-------------|
+| `sub` | Subject — `user:{id}` |
+| `scope` | Space-separated permission scopes |
+| `tenant` | Multi-tenant ID (when enabled) |
+| `exp` | Expiry — **15 minutes** from `iat` |
+
+### Refresh Flow
+POST `/api/auth/refresh` with `refreshToken` → new access token + rotated refresh token.
